@@ -3,7 +3,6 @@ from pathlib import Path
 import random
 import yaml
 from engine import logic
-from participiant_info import DataManager
 
 _dir = Path(__file__).parent
 
@@ -185,25 +184,33 @@ def training_complete_screen(win):
     wait_for_space(win)
 
 
-def training(win, mouse, dm):
+def training(win, mouse, trials, participant):
     for trial_num in range(1, 4):
         n = random.randint(3, 7)
         math_pct, displayed_letters = logic(n, win, mouse)
         recalled, memory_pct = recall_screen(win, mouse, displayed_letters, math_pct)
-        dm.log_trial(trial_num, True, n, 'mixed', math_pct, memory_pct,
-                     math_pct >= config['scoring']['math_threshold'],
-                     displayed_letters, recalled)
+        trials.append({
+            'id': participant['id'], 'age': participant['age'], 'gender': participant['gender'],
+            'trial': trial_num, 'practice': True, 'n': n,
+            'math_pct': math_pct, 'memory_pct': memory_pct,
+            'counted': math_pct >= config['scoring']['math_threshold'],
+            'displayed': ' '.join(displayed_letters), 'recalled': ' '.join(recalled),
+        })
         break_screen(win)
     training_complete_screen(win)
 
 
-def main_program(win, mouse, dm):
+def main_program(win, mouse, trials, participant):
     sizes = [3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7]
     random.shuffle(sizes)
     for trial_num, n in enumerate(sizes, start=1):
         math_pct, displayed_letters = logic(n, win, mouse)
         recalled, memory_pct = recall_screen(win, mouse, displayed_letters, math_pct)
-        dm.log_trial(trial_num, False, n, 'mixed', math_pct, memory_pct,
-                     math_pct >= config['scoring']['math_threshold'],
-                     displayed_letters, recalled)
+        trials.append({
+            'id': participant['id'], 'age': participant['age'], 'gender': participant['gender'],
+            'trial': trial_num, 'practice': False, 'n': n,
+            'math_pct': math_pct, 'memory_pct': memory_pct,
+            'counted': math_pct >= config['scoring']['math_threshold'],
+            'displayed': ' '.join(displayed_letters), 'recalled': ' '.join(recalled),
+        })
         break_screen(win)

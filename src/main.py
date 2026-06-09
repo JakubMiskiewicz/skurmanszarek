@@ -1,14 +1,15 @@
 from psychopy import visual, event, core, logging
 from pathlib import Path
-from participiant_info import get_info, DataManager
+from participiant_info import get_info, save_results
 from UI import instructions, training, main_program
 import yaml
-
-logging.console.setLevel(logging.WARNING)
 
 _dir = Path(__file__).parent
 with open(_dir / 'config.yaml') as f:
     config = yaml.safe_load(f)
+
+participant = get_info()
+trials = []
 
 win = visual.Window(
     fullscr=config['display']['fullscreen'],
@@ -17,16 +18,12 @@ win = visual.Window(
     allowGUI=False,
     waitBlanking=True,
 )
-participant = get_info()
-dm = DataManager(participant)
-
-win.mouseVisible = False
 mouse = event.Mouse(win=win)
 instructions(win)
-training(win, mouse, dm)
-main_program(win, mouse, dm)
+training(win, mouse, trials, participant)
+main_program(win, mouse, trials, participant)
 
-dm.save(config['data']['dir'])
+save_results(participant, trials, config['data']['dir'])
 
 win.close()
 core.quit()
