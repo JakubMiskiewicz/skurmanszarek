@@ -59,9 +59,11 @@ WAŻNE INFORMACJE
   jak to możliwe – wymagana dokładność to 85%.
   Przy niższym wyniku próba nie jest zaliczana.
 
-• Nie otrzymasz informacji zwrotnej
-  w trakcie próby – wyniki zobaczysz
-  dopiero po jej zakończeniu.
+• Tylko podczas treningu po każdej
+  odpowiedzi na równanie zobaczysz,
+  czy była ona poprawna.
+  W badaniu właściwym swoją poprawność
+  zobaczysz na ekranie przypominania.
 
 • Między próbami przysługuje Ci
   30-sekundowa przerwa.

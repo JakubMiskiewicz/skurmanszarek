@@ -5,7 +5,7 @@ Komputerowa implementacja zadania Operation Span (OSPAN) do pomiaru pojemności 
 ## Opis badania
 
 Badanie mierzy zdolność do jednoczesnego przechowywania i przetwarzania informacji. Uczestnik na przemian:
-1. Ocenia równania matematyczne (Prawda / Fałsz)
+1. Ocenia równania matematyczne (Prawda / Fałsz) — w treningu po każdej odpowiedzi widzi krótką informację zwrotną
 2. Zapamiętuje litery pojawiające się na ekranie
 
 Na końcu każdej próby wskazuje zapamiętane litery w kolejności ich pojawiania się.
@@ -46,6 +46,7 @@ Wszystkie parametry badania znajdują się w `src/config.yaml`:
 | `timing.equation_max` | Maks. czas na ocenę równania (s) |
 | `timing.letter_max` | Maks. czas wyświetlania litery (s) |
 | `timing.blank_min/max` | Zakres losowej przerwy między bodźcami (s) |
+| `timing.feedback_duration` | Czas wyświetlania informacji zwrotnej po równaniu (s) |
 | `timing.break_max` | Maks. czas przerwy między próbami (s) |
 | `scoring.math_threshold` | Wymagany % poprawności matematycznej |
 | `display.fullscreen` | `true` do badania, `false` do testowania |
@@ -67,7 +68,7 @@ src/
   main.py               # punkt wejścia, przepływ badania
   engine.py             # logika jednej próby (litery, równania)
   UI.py                 # ekrany (instrukcja, recall, przerwa)
-  participiant_info.py  # formularz danych uczestnika, zapis CSV
+  participant_info.py   # formularz danych uczestnika, zapis CSV
   config.yaml           # parametry badania
   instructions.txt      # treść instrukcji dla uczestnika
 data/                   # wyniki (ignorowane przez git)
