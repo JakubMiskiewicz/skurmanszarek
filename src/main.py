@@ -2,6 +2,7 @@ from psychopy import visual, event, core
 from pathlib import Path
 from participant_info import get_info, save_results
 from UI import instructions, training, main_program
+from datetime import datetime
 import yaml
 
 _dir = Path(__file__).parent
@@ -12,6 +13,7 @@ with open(_dir / 'config.yaml') as f:
 
 # Pobierz dane uczestnika zanim otworzymy okno (myszka musi być widoczna w formularzu)
 participant = get_info()
+participant['start_time'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')  # godzina rozpoczęcia
 trials = []  # lista wyników wszystkich prób
 
 # Otwórz okno eksperymentu

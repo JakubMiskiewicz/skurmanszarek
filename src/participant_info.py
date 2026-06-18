@@ -28,9 +28,18 @@ def save_results(participant, trials, data_dir='data'):
     if not trials:
         return
     Path(data_dir).mkdir(exist_ok=True)  # stwórz folder jeśli nie istnieje
-    date_str = datetime.now().strftime('%Y%m%d_%H%M%S')
-    path = Path(data_dir) / f"{participant['id']}_{date_str}_trials.csv"
+    end_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')  # godzina zakończenia
+
+    path = Path(data_dir) / f"{participant['id']}_trials.csv"
     with open(path, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=trials[0].keys())
-        writer.writeheader()      # zapisz nagłówki kolumn
-        writer.writerows(trials)  # zapisz dane wszystkich prób
+        # DictWriter zapisuje listę słowników jako tabelkę CSV.
+        # fieldnames to lista nazw kolumn — tu bierzemy je z kluczy pierwszego wiersza
+        # i dopisujemy na końcu dwie dodatkowe kolumny z godzinami.
+        fieldnames = list(trials[0].keys()) + ['start_time', 'end_time']
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()  # zapisz pierwszy wiersz z nagłówkami kolumn
+        for trial in trials:
+            # {**trial, ...} to słownik trial + dwa dodatkowe pola naraz
+            writer.writerow({**trial,
+                             'start_time': participant['start_time'],
+                             'end_time': end_time})
